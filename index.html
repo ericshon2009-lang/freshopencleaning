@@ -11,7 +11,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);z-index:5}
+nav{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
 .logo{font-weight:800;font-size:20px}.logo span{color:var(--blue)}
 nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-weight:600;font-size:15px}
@@ -36,8 +36,10 @@ h2{font-size:34px;margin:0 0 8px;line-height:1.2}
 .soft{background:var(--soft)}
 .price{font-size:40px;font-weight:800;color:var(--blue)}.price small{font-size:16px;color:#51627f;font-weight:600}
 ul.ticks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-ul.ticks li::before{content:"\2713";color:#0f9d77;font-weight:800;margin-right:10px}
+ul.ticks li::before{content:"✓";color:#0f9d77;font-weight:800;margin-right:10px}
 details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:700}
+form{display:grid;gap:12px;max-width:520px}
+input,select,textarea{font:inherit;padding:13px 15px;border-radius:12px;border:1px solid var(--line);width:100%}
 footer{background:var(--ink);color:#b9c9e6;padding:34px 0;font-size:14px}
 @media(max-width:640px){nav a:not(.btn){display:none}.ghost{display:block;margin:16px 0 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -46,7 +48,7 @@ footer{background:var(--ink);color:#b9c9e6;padding:34px 0;font-size:14px}
 <body>
 <nav><div class="wrap">
   <div class="logo">Fresh<span>Open</span></div>
-  <div><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <div><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn" href="#contact">Get on the list</a></div>
 </div></nav>
 
 <header class="hero">
@@ -54,10 +56,10 @@ footer{background:var(--ink);color:#b9c9e6;padding:34px 0;font-size:14px}
   <div class="bubble" style="width:110px;height:110px;right:26%;bottom:40px;animation-delay:-3s"></div>
   <div class="bubble" style="width:60px;height:60px;right:4%;bottom:90px;animation-delay:-5s"></div>
   <div class="wrap">
-    <span class="tag">Richmond Hill &middot; Coming 2027</span>
+    <span class="tag">Richmond Hill · Coming 2027</span>
     <h1>Open your doors <em>spotless.</em></h1>
     <p>Move-in cleaning before your first day, then weekly visits that keep your office or shop ready for customers.</p>
-    <a class="btn" href="#pricing">See prices</a><a class="ghost" href="#services">What we do &rarr;</a>
+    <a class="btn" href="#contact">Get on the list</a><a class="ghost" href="#pricing">See prices →</a>
   </div>
 </header>
 
@@ -89,11 +91,37 @@ footer{background:var(--ink);color:#b9c9e6;padding:34px 0;font-size:14px}
 
 <section class="soft" id="faq"><div class="wrap">
   <h2>Questions</h2>
-  <details><summary>When do you start?</summary><p>We plan to take on work in 2027. Online requests will open here before then.</p></details>
+  <details><summary>When do you start?</summary><p>We plan to take on work in 2027. Join the list and we'll contact you first.</p></details>
   <details><summary>What areas do you cover?</summary><p>Richmond Hill to start.</p></details>
   <details><summary>Do you clean homes or medical waste?</summary><p>No. We focus on small offices and shops, and do not handle medical or hazardous waste.</p></details>
 </div></section>
 
-<footer><div class="wrap">Fresh Open Cleaning &middot; Richmond Hill, Ontario</div></footer>
+<section id="contact"><div class="wrap">
+  <h2>Get on the list</h2><p class="sub">Tell us about your space, or email <a href="mailto:bonshonn5@gmail.com">bonshonn5@gmail.com</a>.</p>
+  <form id="f">
+    <input name="business" placeholder="Business name" required aria-label="Business name">
+    <input name="contact" placeholder="Your email or phone" required aria-label="Your email or phone">
+    <select name="service" aria-label="Service"><option>Move-in clean</option><option>Weekly clean</option><option>One-off help</option></select>
+    <textarea name="notes" rows="4" placeholder="Size, address and opening date" aria-label="Details"></textarea>
+    <button class="btn" type="submit">Send request</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></section>
+
+<footer><div class="wrap">Fresh Open Cleaning · Richmond Hill, Ontario</div></footer>
+
+<script>
+// Put the business email between the quotes so the form works.
+var CONTACT_EMAIL = "bonshonn5@gmail.com";
+document.getElementById("f").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var msg = document.getElementById("msg");
+  if (!CONTACT_EMAIL) { msg.textContent = "Online requests are not open yet. Please check back soon."; return; }
+  var d = new FormData(e.target);
+  var body = "Business: " + d.get("business") + "\nReply to: " + d.get("contact") + "\nService: " + d.get("service") + "\nDetails: " + d.get("notes");
+  location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Cleaning request") + "&body=" + encodeURIComponent(body);
+  msg.textContent = "Your email app should open. Press send there.";
+});
+</script>
 </body>
 </html>
